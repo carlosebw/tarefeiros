@@ -44,8 +44,9 @@ yarn-error.*
 /ios
 /android
 
-# AI tooling — não expor no repositório
+# AI tooling e contexto interno — não expor no repositório
 .claude/
 CLAUDE.md
 AGENTS.md
+CONTEXT.md
 memory/
