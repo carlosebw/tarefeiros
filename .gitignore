@@ -2,6 +2,8 @@
 
 # dependencies
 node_modules/
+functions/node_modules/
+functions/lib/
 
 # Expo
 .expo/
@@ -30,7 +32,9 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
+# env — nunca versionado
+.env
+.env.local
 .env*.local
 
 # typescript
@@ -39,3 +43,9 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# AI tooling — não expor no repositório
+.claude/
+CLAUDE.md
+AGENTS.md
+memory/
