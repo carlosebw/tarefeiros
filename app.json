@@ -7,19 +7,19 @@
     "icon": "./assets/images/icon.png",
     "scheme": "tarefeiro",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": false,
+    "newArchEnabled": true,
     "splash": {
-      "image": "./assets/images/splash-icon.png",
+      "image": "./assets/images/icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#7C3AED"
     },
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./assets/images/icon.png",
+        "backgroundColor": "#7C3AED"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
@@ -34,9 +34,24 @@
       "expo-router",
       "expo-dev-client",
       [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/icon.png",
+          "color": "#7C3AED"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "O Tarefeiro precisa de acesso às suas fotos para anexar imagens às tarefas.",
+          "cameraPermission": "O Tarefeiro precisa de acesso à câmera para fotografar tarefas concluídas."
+        }
+      ],
+      [
         "expo-build-properties",
         {
           "android": {
+            "newArchEnabled": true,
             "packagingOptions": {
               "pickFirst": [
                 "lib/x86/libc++_shared.so",
@@ -51,6 +66,13 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "4d928941-3527-44dd-84ef-3b7c1fa7fa24"
+      }
+    },
+    "owner": "byuder"
   }
 }
