@@ -26,9 +26,11 @@ config.resolver.unstable_conditionsByPlatform = {
 config.transformer.transformIgnorePatterns = [
   'node_modules/(?!(' + [
     'react-native',
+    'react-native-reanimated',
+    'react-native-worklets',
     '@react-native(-community)?',
-    'expo(nent)?',
-    '@expo(nent)?(/.*)?',
+    'expo[^/]*',
+    '@expo(/.*)?',
     'nativewind',
     'react-native-css-interop',
     'firebase',

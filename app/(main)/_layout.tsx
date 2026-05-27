@@ -1,4 +1,5 @@
 import { Tabs } from 'expo-router';
+import { useTheme } from 'react-native-paper';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>['name'];
@@ -8,11 +9,15 @@ function TabIcon({ name, color, size }: { name: IconName; color: string; size: n
 }
 
 export default function MainLayout() {
+  const theme = useTheme();
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#6750A4',
+        tabBarActiveTintColor: theme.colors.primary,
+        tabBarInactiveTintColor: theme.colors.onSurfaceVariant,
+        tabBarStyle: { backgroundColor: theme.colors.surface },
       }}
     >
       <Tabs.Screen
@@ -48,6 +53,15 @@ export default function MainLayout() {
           title: 'Família',
           tabBarIcon: ({ color, size }) => (
             <TabIcon name="account-group" color={color} size={size} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: 'Perfil',
+          tabBarIcon: ({ color, size }) => (
+            <TabIcon name="account-circle" color={color} size={size} />
           ),
         }}
       />
