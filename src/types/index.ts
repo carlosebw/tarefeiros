@@ -36,6 +36,10 @@ export interface Task {
   status: TaskStatus;
   points: number;
   createdAt: Date;
+  // Populated when task is marked done
+  completedBy?: string;
+  completedByName?: string;
+  completedAt?: Date;
 }
 
 export interface User {
@@ -58,11 +62,22 @@ export interface Family {
   members: Record<string, 'admin' | 'member'>;
 }
 
+export interface CompletionComment {
+  authorId: string;
+  authorName: string;
+  text: string;
+  createdAt: Date;
+}
+
 export interface Completion {
   id: string;
   taskId: string;
   familyId: string;
   completedBy: string;
+  completedByName?: string;
   completedAt: Date;
   pointsEarned: number;
+  note?: string;
+  photoUrl?: string;
+  comments?: CompletionComment[];
 }
