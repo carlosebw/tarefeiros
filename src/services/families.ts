@@ -4,6 +4,7 @@ import {
   setDoc,
   getDoc,
   updateDoc,
+  deleteField,
   query,
   where,
   getDocs,
@@ -87,6 +88,17 @@ export async function joinFamily(inviteCode: string, userId: string): Promise<Fa
   }
 
   return { ...family, members: { ...family.members, [userId]: 'member' } };
+}
+
+export async function leaveFamily(familyId: string, userId: string): Promise<void> {
+  try {
+    await updateDoc(doc(db, 'families', familyId), {
+      [`members.${userId}`]: deleteField(),
+    });
+    await updateDoc(doc(db, 'users', userId), { familyId: deleteField() });
+  } catch (err) {
+    throw wrapFirestoreError(err, 'sair da família');
+  }
 }
 
 export async function getFamily(familyId: string): Promise<Family | null> {
